@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>同乐饭馆 · 菜单</title>
+<style>
+:root{--bg:#FAF8F3;--card:#FFFFFF;--primary:#8C2F2F;--gold:#B89355;--text:#2C2C2A;--muted:#888780;--border:rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;min-height:100vh}
+header{background:var(--primary);color:#fff;padding:28px 20px 22px;text-align:center}
+header .b{font-size:30px;letter-spacing:10px;padding-left:10px}
+header .s{font-size:12px;letter-spacing:4px;opacity:.75;margin-top:6px}
+nav{position:sticky;top:0;z-index:10;background:rgba(250,248,243,.96);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;padding:0 12px;-webkit-overflow-scrolling:touch}
+.nav-btn{flex:0 0 auto;border:0;background:transparent;padding:14px 16px;font-size:15px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.nav-btn.on{color:var(--primary);border-bottom-color:var(--primary);font-weight:500}
+main{padding:8px 16px 24px}
+.sec{padding-top:20px;scroll-margin-top:52px}
+.sec h2{font-size:17px;font-weight:500;color:var(--primary);padding:0 4px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.cnt{font-size:12px;color:var(--muted);font-weight:400}
+.dish{background:var(--card);border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:10px;border:1px solid var(--border)}
+.img{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:0 0 auto}
+.info{flex:1;min-width:0}
+.name{font-size:16px;font-weight:500;line-height:1.4}
+.price{font-size:18px;color:var(--primary);font-weight:500;white-space:nowrap}
+.price small{font-size:12px;margin-right:1px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:16px 20px 40px;border-top:1px solid var(--border);margin:0 16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="b">同乐饭馆</div><div class="s">MENU</div></header>
+<nav id="nav"></nav>
+<main id="list"></main>
+<footer>本菜单仅展示菜品与价格，不提供下单及支付功能</footer>
+</div>
+<script>
+var MENU = {"categories": [{"id": "c1", "name": "同乐小凉菜", "sort": 1}, {"id": "c2", "name": "同乐必吃", "sort": 2}, {"id": "c4", "name": "青岛味道", "sort": 3}, {"id": "c5", "name": "烟火小炒", "sort": 4}, {"id": "c6", "name": "时令海鲜", "sort": 5}, {"id": "c7", "name": "天园时蔬", "sort": 6}, {"id": "c8", "name": "汤类", "sort": 7}, {"id": "c9", "name": "面食", "sort": 8}, {"id": "c10", "name": "西镇电烤肉", "sort": 9}], "dishes": [{"id": "x1", "name": "黄瓜拌腱子肉", "price": 38, "categoryId": "c1", "image": "", "sort": 1, "visible": true}, {"id": "x2", "name": "白切大肠", "price": 38, "categoryId": "c1", "image": "", "sort": 2, "visible": true}, {"id": "x3", "name": "白菜心拌蛰皮", "price": 38, "categoryId": "c1", "image": "", "sort": 3, "visible": true}, {"id": "x4", "name": "老口味炝腰片", "price": 38, "categoryId": "c1", "image": "", "sort": 4, "visible": true}, {"id": "x5", "name": "鲜腐竹炝口蘑", "price": 38, "categoryId": "c1", "image": "", "sort": 5, "visible": true}, {"id": "x6", "name": "炝拌海带苗", "price": 38, "categoryId": "c1", "image": "", "sort": 6, "visible": true}, {"id": "x7", "name": "拌大拉皮", "price": 38, "categoryId": "c1", "image": "", "sort": 7, "visible": true}, {"id": "x8", "name": "五香刀鱼", "price": 38, "categoryId": "c1", "image": "", "sort": 8, "visible": true}, {"id": "x9", "name": "爽口小萝卜", "price": 38, "categoryId": "c1", "image": "", "sort": 9, "visible": true}, {"id": "x10", "name": "蜜汁红参", "price": 38, "categoryId": "c1", "image": "", "sort": 10, "visible": true}, {"id": "x11", "name": "辣炒大肠", "price": 68, "categoryId": "c2", "image": "", "sort": 1, "visible": true}, {"id": "x12", "name": "耗油牛柳（铁板）", "price": 68, "categoryId": "c2", "image": "", "sort": 2, "visible": true}, {"id": "x13", "name": "红烧黄花鱼", "price": 128, "categoryId": "c2", "image": "", "sort": 3, "visible": true}, {"id": "x14", "name": "炸五花肉", "price": 68, "categoryId": "c2", "image": "", "sort": 4, "visible": true}, {"id": "x15", "name": "爆炒腰花", "price": 58, "categoryId": "c4", "image": "", "sort": 1, "visible": true}, {"id": "x16", "name": "炸扇贝柱", "price": 58, "categoryId": "c4", "image": "", "sort": 2, "visible": true}, {"id": "x17", "name": "香辣肉片（孜然味）", "price": 58, "categoryId": "c4", "image": "", "sort": 3, "visible": true}, {"id": "x18", "name": "溜肉片", "price": 58, "categoryId": "c4", "image": "", "sort": 4, "visible": true}, {"id": "x19", "name": "五花肉烧海水豆腐", "price": 58, "categoryId": "c4", "image": "", "sort": 5, "visible": true}, {"id": "x20", "name": "五花肉炒笔管", "price": 58, "categoryId": "c4", "image": "", "sort": 6, "visible": true}, {"id": "x21", "name": "炸虾仁", "price": 68, "categoryId": "c4", "image": "", "sort": 7, "visible": true}, {"id": "x22", "name": "火爆猪肝(厚切)", "price": 48, "categoryId": "c5", "image": "", "sort": 1, "visible": true}, {"id": "x23", "name": "大头菜炒板筋", "price": 48, "categoryId": "c5", "image": "", "sort": 2, "visible": true}, {"id": "x24", "name": "螺丝椒炒猪头肉", "price": 48, "categoryId": "c5", "image": "", "sort": 3, "visible": true}, {"id": "x25", "name": "肉沫粉条", "price": 48, "categoryId": "c5", "image": "", "sort": 4, "visible": true}, {"id": "x26", "name": "油淋百叶", "price": 48, "categoryId": "c5", "image": "", "sort": 5, "visible": true}, {"id": "x27", "name": "尖椒炒牛肚", "price": 48, "categoryId": "c5", "image": "", "sort": 6, "visible": true}, {"id": "x28", "name": "红烧（辣）鸡脖", "price": 48, "categoryId": "c5", "image": "", "sort": 7, "visible": true}, {"id": "x29", "name": "油泼豆油皮", "price": 48, "categoryId": "c5", "image": "", "sort": 8, "visible": true}, {"id": "x30", "name": "香辣鸡心", "price": 48, "categoryId": "c5", "image": "", "sort": 9, "visible": true}, {"id": "x31", "name": "鱼香肉丝", "price": 38, "categoryId": "c5", "image": "", "sort": 10, "visible": true}, {"id": "x32", "name": "烧鼓眼鱼", "price": 78, "categoryId": "c6", "image": "", "sort": 1, "visible": true}, {"id": "x33", "name": "辣炒蛤蜊", "price": 48, "categoryId": "c6", "image": "", "sort": 2, "visible": true}, {"id": "x34", "name": "油泼扇贝", "price": 68, "categoryId": "c6", "image": "", "sort": 3, "visible": true}, {"id": "x35", "name": "红烧黄花鱼", "price": 128, "categoryId": "c6", "image": "", "sort": 4, "visible": true}, {"id": "x36", "name": "蚝油白灼生菜", "price": 28, "categoryId": "c7", "image": "", "sort": 1, "visible": true}, {"id": "x37", "name": "干煸大头菜", "price": 28, "categoryId": "c7", "image": "", "sort": 2, "visible": true}, {"id": "x38", "name": "酸辣土豆丝", "price": 18, "categoryId": "c7", "image": "", "sort": 3, "visible": true}, {"id": "x39", "name": "酸辣汤", "price": 22, "categoryId": "c8", "image": "", "sort": 1, "visible": true}, {"id": "x40", "name": "蛤蜊疙瘩汤", "price": 36, "categoryId": "c8", "image": "", "sort": 2, "visible": true}, {"id": "x41", "name": "米饭", "price": 5, "categoryId": "c9", "image": "", "sort": 1, "visible": true}, {"id": "x42", "name": "馒头", "price": 8, "categoryId": "c9", "image": "", "sort": 2, "visible": true}, {"id": "x43", "name": "电烤鸡心", "price": 12, "categoryId": "c10", "image": "", "sort": 1, "visible": true}, {"id": "x44", "name": "电烤腱子肉", "price": 12, "categoryId": "c10", "image": "", "sort": 2, "visible": true}, {"id": "x45", "name": "电烤里脊肉", "price": 12, "categoryId": "c10", "image": "", "sort": 3, "visible": true}]};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function render(){
+  var nav=document.getElementById('nav'), list=document.getElementById('list');
+  nav.innerHTML=''; list.innerHTML='';
+  var first=true;
+  var cats=MENU.categories||[], dishes=MENU.dishes||[];
+  for(var i=0;i<cats.length;i++){
+    var cat=cats[i];
+    var items=[];
+    for(var j=0;j<dishes.length;j++){if(dishes[j].categoryId===cat.id&&dishes[j].visible!==false)items.push(dishes[j]);}
+    if(!items.length)continue;
+    (function(cat,items,first){
+      var btn=document.createElement('button');
+      btn.className='nav-btn'+(first?' on':'');
+      btn.textContent=cat.name;
+      btn.onclick=function(){
+        var bs=nav.getElementsByTagName('button');
+        for(var k=0;k<bs.length;k++)bs[k].className='nav-btn';
+        btn.className='nav-btn on';
+        var sec=document.getElementById('sec-'+cat.id);
+        if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+      };
+      nav.appendChild(btn);
+      var sec=document.createElement('section');
+      sec.className='sec';sec.id='sec-'+cat.id;
+      sec.innerHTML='<h2>'+esc(cat.name)+'<span class="cnt">'+items.length+' 道</span></h2>';
+      for(var m=0;m<items.length;m++){
+        var d=items[m];
+        var div=document.createElement('div');div.className='dish';
+        var img=d.image?'<img class="img" src="'+esc(d.image)+'" alt="">':'';
+        div.innerHTML=img+'<div class="info"><div class="name">'+esc(d.name)+'</div></div><div class="price"><small>¥</small>'+esc(d.price)+'</div>';
+        sec.appendChild(div);
+      }
+      list.appendChild(sec);
+    })(cat,items,first);
+    first=false;
+  }
+}
+render();
+</script>
+</body>
+</html>
